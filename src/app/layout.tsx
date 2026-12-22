@@ -1,21 +1,9 @@
 import type { Metadata } from "next";
-import localFont from 'next/font/local';
-import { Geist, Geist_Mono } from "next/font/google";
+import { Public_Sans } from "next/font/google";
 import "./globals.css";
 
-const quiapoFont = localFont({
-  src: './fonts/Quiapo_Free.otf',     // path to your file
-  variable: '--font-custom',         // Tailwind variable name
-  display: 'swap',
-})
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
   subsets: ["latin"],
 });
 
@@ -31,11 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${quiapoFont.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body className={`${publicSans.variable} antialiased`}>{children}</body>
     </html>
   );
 }
